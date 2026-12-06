@@ -1,1 +1,7 @@
-ELEVENLABS_API_KEY="sk_3da115cf61edef18b217bf6ad1d079c222b480724a099fec"
+
+import os
+
+ELEVENLABS_API_KEY = os.getenv("ELEVENLABS_API_KEY")
+
+if not ELEVENLABS_API_KEY:
+    raise ValueError("ELEVENLABS_API_KEY is not configured")
