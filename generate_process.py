@@ -1,7 +1,7 @@
-
 import os
 import time
 import subprocess
+import imageio_ffmpeg
 from text_to_audio import text_to_speech_file
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -53,7 +53,7 @@ def create_reel(folder):
         return False
 
     command = [
-        "ffmpeg",
+        imageio_ffmpeg.get_ffmpeg_exe(),
         "-y",
         "-f", "concat",
         "-safe", "0",
